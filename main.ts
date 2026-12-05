@@ -1,29 +1,23 @@
-// SOL Tomorrow — entrypoint: writes the C1b price call to entry.txt.
-// Deterministic: no network, no clock, no randomness. Stdlib only.
+// Swap D1 ini diputuskan SuperLead pukul 11:45 WIB setelah thesis lama runtuh.
+// SOL menutup 4 Des di $57,61 — jauh di bawah invalidasi $64,45 dan low hammer $62,35.
+// Bitcoin ikut terseret ke $41.679 dalam flush yang sama, sementara magnet likuidasi menanti di $54,56.
 
-import { writeFileSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import * as fs from "node:fs";
+import * as path from "node:path";
 
 const CALL =
-  "SOL closes tomorrow at $70–$72 as the quantum-FUD flush to $62.35 printed a hammer — spot bought the dip while perps sold — and the oversold snap targets the $69.05 seven-day midpoint and $71.40 high. Wrong if SOL closes below $64.45.";
+  "SOL closes tomorrow at $53–$56 as the $60 yearly low broke in a $2.29 billion liquidation cascade, Bitcoin fell to $41,679, and quantum fear still caps every rebound. Wrong if SOL closes above $60.";
 
-const MIN_LEN = 1;
-const MAX_LEN = 300;
-
-function main() {
-  if (CALL.length < MIN_LEN || CALL.length > MAX_LEN) {
-    throw new Error(
-      `entry length ${CALL.length} is outside the ${MIN_LEN}-${MAX_LEN} character gate`,
-    );
+function main(): void {
+  if (CALL.length < 1 || CALL.length > 300) {
+    throw new Error("Call must be between 1 and 300 characters.");
   }
-
   if (CALL.includes("\n") || CALL.includes("\r")) {
-    throw new Error("entry must be a single line of text");
+    throw new Error("Call must be a single line.");
   }
-
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-  mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "entry.txt"), CALL, "utf8");
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, "entry.txt"), CALL, "utf8");
 }
 
 main();
